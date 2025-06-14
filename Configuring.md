@@ -42,7 +42,7 @@ config = {
 
 ---
 
-## 🔧 Available Configuration Keys
+## Available Configuration Keys
 
 | Key                           | Type        | Description                                                                                   |
 |-------------------------------|-------------|-----------------------------------------------------------------------------------------------|
