@@ -59,6 +59,11 @@ config = {
 | `focus`                       | `str`       | `"none"`, `"on_demand"`, or `"exclusive"` — define focus behavior. Defaults to `"on_demand"`. |
 | `syncDimension`               | `bool`      | Sync window size with body of web content.                                                    |
 | `inputMask`                   | `bool`      | Enable input masking for interactivity.                                                       |
+| `height`                      | `int`       | Initial window height.                                                                        |
+| `width`                       | `int`       | Initial window height.                                                                        |
+| `transparency`                | `bool`      | Make background transparency.                                                                 |
+
+
 
 ---
 
@@ -82,13 +87,13 @@ This system allows the frontend (whatever framework you might be using) to bind 
 ```python
 states = [
     {
-        "function": "getApps",
+        "event": "getApps",
         "updateStrategy": "manual",
         "script": "python weld/utils/get_apps.py",
         # "handler": lambda data, setState: setState(data),
     },
     {
-        "function": "setA",
+        "event": "setA",
         "updateStrategy": "ipc",
         "interval": 1000,
         "script": "path the hyprland socket",
@@ -103,7 +108,7 @@ states = [
 
 | Key              | Type       | Description                                                                                                                      |
 |------------------|------------|----------------------------------------------------------------------------------------------------------------------------------|
-| `function`       | `str`      | Name of the function to be defined by the frontend as `window.fn`.                                                               |
+| `event`          | `str`      | Name of the event frontend can listen to `weld:{event}`                                                                   |
 | `updateStrategy` | `str`      | Strategy to fetch or receive data (see below).                                                                                   |
 | `interval`       | `int`      | Used only with `"interval"` strategy (in ms).                                                                                    |
 | `script`         | `str`      | Command to execute or socket to listen to. Can include `{arg}` placeholders.                                                     |
@@ -124,10 +129,11 @@ states = [
 
 ---
 
-## Frontend Integration (Preview)
+## Frontend Integration
 
-- The frontend should define `window.fn(data:str)` to handle incoming data.
-- When backend data is ready, the function is called with a string argument.
+- The frontend can listen for events using the `weld:{event}` format.
+- The data will be received as a custom event with the data in `event.detail`.
+- If data is valid JSON, it will be parsed automatically.
 - If a `handler` is defined in Python, it's called like:
 
 ```python
@@ -244,12 +250,12 @@ window.weld({
 
 ### `manual_state_update`
 
-Send trigger to update backend state manually. `function` must be defined in `config.py` under `states`.
+Send trigger to update backend state manually. `event` must be defined in `config.py` under `states`.
 
 ```js
 window.weld({
     type: "manual_state_update",
-    function: "getApps",
+    event: "getApps",
 });
 ```
 
@@ -287,7 +293,7 @@ The `binds` list defines global key bindings for the WeLD system:
 ```python
 binds: list[dict] = [
     {
-        "function": "toggle",              # Global function to be triggered
+        "event": "toggle",              # Event name for listening
         "bind_event": ("SUPER", "R")       # Hyprland-style keyboard binding (MOD + KEY)
     }
 ]

@@ -1,9 +1,6 @@
 A widget framework, to render rich UI elements using web technologies ie. **HTML**, **CSS**, and **JavaScript**, layered directly over your display.
 
 
-### <div style="color:red">Warning</div>
-**WeLD is in early development.**
-
 ## Features
 - **Python backend**: Handles state management, widget orchestration
 - **Web-powered widgets**: Bring in whatever framework you like, such as React, Svelte,etc.

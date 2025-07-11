@@ -49,16 +49,16 @@ alias weldctl="{path_to_your_virtualenv}/bin/weldctl"
 weldctl <action> [widget]
 ```
 
-| Argument   | Description                                                                 |
-|------------|-----------------------------------------------------------------------------|
-| `action`   | Required. Action to perform: `add`, `remove`, `list`, `restart`, `listactive`. |
-| `widget`   | Optional. Required for all actions except `list` and `listactive`.          |
+| Argument | Description                                                                    |
+|----------|--------------------------------------------------------------------------------|
+| `action` | Required. Action to perform: `add`, `remove`, `list`, `restart`, `listactive`. |
+| `widget` | Optional. Required for all actions except `list` and `listactive`.             |
 
 ---
 
 ## Using with a Vite Project
 
-If you're using WeLD with a Vite-based frontend, you may want to bundle your widget as a single file.
+If you're using WeLD with a Vite-based frontend, you should bundle your widget as a single file.
 
 1. Install the plugin:
 
