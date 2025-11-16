@@ -1,16 +1,13 @@
 ## Install
 
-Create a new virtual environment and install the package:
+Dependencies:
+- python, pipx, git, build-essential (for compiling)
 
-```bash
-python -m venv venv
-source venv/bin/activate
-```
 
 Install WeLD from GitHub:
 
 ```bash
-pip install git+https://github.com/fjueic/WeLD.git
+pipx install git+https://github.com/fjueic/WeLD.git
 ```
 
 ### Running the Widget Orchestrator
@@ -18,7 +15,7 @@ pip install git+https://github.com/fjueic/WeLD.git
 Run manually:
 
 ```bash
-python weld
+weld
 ```
 
 Or, to run automatically on system startup:
@@ -28,7 +25,12 @@ Or, to run automatically on system startup:
 Add the following to your `~/.config/hypr/hyprland.conf`:
 
 ```bash
-exec-once = {path_to_your_virtualenv}/bin/weld
+exec-once = weld
+```
+If this does not work, give full path to `weld` binary. You can find it by running:
+
+```bash
+which weld
 ```
 
 ---
@@ -36,12 +38,6 @@ exec-once = {path_to_your_virtualenv}/bin/weld
 ## Command Line Interface
 
 Use `weldctl` in your terminal to manage widgets.
-
-To simplify usage, add this alias to your `.bashrc` or `.zshrc`:
-
-```bash
-alias weldctl="{path_to_your_virtualenv}/bin/weldctl"
-```
 
 ### Usage
 

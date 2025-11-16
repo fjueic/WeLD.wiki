@@ -126,6 +126,7 @@ states = [
 | `continous` | Runs a long-lived process. Each new line is sent to the frontend.                               |
 | `ipc`       | Listens to a socket. Data is sent to the frontend as it arrives. Like continuous, but uses IPC. |
 | `manual`    | No automatic updates. Frontend must trigger the `script` explicitly.                            |
+| `service`   | Uses a persistent service(entire section below) to push updates. See WeLDService documentation.                |
 
 ---
 
@@ -261,19 +262,6 @@ window.weld({
 
 ---
 
-### `exec`
-
-Run a shell command from the frontend.
-
-```js
-window.weld({
-  type: "exec",
-  script: "notify-send 'Hello from WeLD!'"
-});
-```
-
----
-
 ### `close`
 
 Closes the widget window.
@@ -304,4 +292,74 @@ Add the following line to your hyprland.conf:
 ```
 source = ./weld.conf
 ```
+
+## Service
+
+This provides a pattern for running persistent Python logic inside WeLD.
+
+The `WeLDService` class is an Abstract Base Class (ABC) designed to be
+the foundation for creating persistent background services within the
+WeLD widget framework.\
+Its primary purpose is to provide a standardized way to run continuous
+Python logic (e.g., polling an API, monitoring system files, running a
+timer) and communicate with the widget's frontend (JavaScript).
+
+To use it, you must subclass `WeLDService` and implement the abstract
+`start` method.\
+`WeLDService` can be imported using:
+
+``` python
+from weld.services import WeLDService
+```
+
+## Core Concepts
+
+### 1. Service Lifecycle
+
+The `WidgetWindow` container manages the lifecycle of your service:
+
+-   **Initialization:**\
+    It creates an instance of your service subclass, passing the
+    `setState` function to its `__init__` constructor.
+
+-   **Start:**\
+    It calls your `start()` method one time.
+
+-   **Shutdown:**\
+    When the widget is closed, it calls the `stop_function` that you
+    returned from `start()`.
+
+### 2. State Updates (Python → JS)
+
+The `self._setState` function is your primary way to send data to the
+frontend.
+
+-   It is **thread-safe**, meaning you can call it from any background
+    thread.
+-   It accepts a **single string argument**, typically JSON formatted.
+
+Example:
+
+``` python
+self._setState('{"cpu_usage": 15.4, "status": "active"}')
+```
+
+### 3. Event Handling (JS → Python)
+
+The `handlers_dict` you return from `start` allows the frontend to call
+your Python methods.
+
+-   It's a dictionary mapping **string names** (defined by you) to
+    **Python callables**.
+-   When the frontend calls an event `manual_state_update`
+    WeLD looks up executes the corresponding function.
+
+### 4. Non-Blocking Execution
+
+Your `start()` method **must not block** the main thread.
+
+It should perform setup (such as starting a thread or scheduling a
+timer) and then return immediately.
+
+Implementation wrapper for [Astal Library](https://github.com/aylur/astal) can be found in `weld/services/`.
 
